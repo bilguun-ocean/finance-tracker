@@ -35,3 +35,7 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 data/*.db
+data/*.db-wal
+data/*.db-shm
+.superpowers/
+node-compile-cache/
