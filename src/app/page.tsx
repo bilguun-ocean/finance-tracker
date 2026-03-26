@@ -6,6 +6,8 @@ import { SpendingChart } from "@/components/spending-chart";
 import { CategoryBreakdown } from "@/components/category-breakdown";
 import { formatMNT, formatUSD, percentChange } from "@/lib/format";
 import { getExchangeRate, convertFromMNT } from "@/lib/currency";
+import { generateInsights } from "@/lib/insights";
+import { InsightsPanel } from "@/components/insights-panel";
 
 async function getDashboardData() {
   const rate = await getExchangeRate();
@@ -135,7 +137,9 @@ async function getDashboardData() {
     }))
     .sort((a, b) => b.amount - a.amount);
 
-  return { totalBalance, thisSpend, spendChange, thisIncome, totalOwed, loanCount, recent, rate, monthlyData, trend, categoryData };
+  const insights = generateInsights();
+
+  return { totalBalance, thisSpend, spendChange, thisIncome, totalOwed, loanCount, recent, rate, monthlyData, trend, categoryData, insights };
 }
 
 export const dynamic = "force-dynamic";
@@ -158,6 +162,10 @@ export default async function Dashboard() {
           <SpendingChart data={data.monthlyData} trend={data.trend} />
         </div>
         <CategoryBreakdown data={data.categoryData} />
+      </div>
+      {/* Insights */}
+      <div className="mb-6">
+        <InsightsPanel insights={data.insights} />
       </div>
       <RecentTransactions transactions={data.recent} />
     </div>
