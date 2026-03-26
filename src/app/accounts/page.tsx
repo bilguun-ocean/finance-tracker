@@ -6,9 +6,9 @@ import { AccountForm } from "@/components/account-form";
 import { formatCurrency } from "@/lib/format";
 
 export default function AccountsPage() {
-  const [accounts, setAccounts] = useState<any[]>([]);
+  const [accounts, setAccounts] = useState<{ id: number; name: string; bankName: string; balance: number; currency: string; createdAt: string; updatedAt: string }[]>([]);
   const [showForm, setShowForm] = useState(false);
-  const [editData, setEditData] = useState<any>(null);
+  const [editData, setEditData] = useState<{ id: number; name: string; bankName: string; balance: number; currency: string; createdAt: string; updatedAt: string } | null>(null);
   const [rate, setRate] = useState(3450);
 
   const loadData = useCallback(async () => {

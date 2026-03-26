@@ -56,7 +56,7 @@ export function SpendingChart({ data, trend }: Props) {
             <YAxis tick={{ fill: "#6b7084", fontSize: 11 }} axisLine={false} tickLine={false} tickFormatter={(v) => `₮${(v / 1000).toFixed(0)}k`} />
             <Tooltip
               contentStyle={{ backgroundColor: "#161822", border: "1px solid #2a2d3a", borderRadius: "8px", color: "#e4e6f0", fontSize: "12px" }}
-              formatter={(value: number, name: string) => [formatMNT(value), name === "spending" ? "Expenses" : "Income"]}
+              formatter={(value, name) => [formatMNT(Number(value)), name === "spending" ? "Expenses" : "Income"]}
             />
             <Area type="monotone" dataKey="income" stroke="#4ade80" fill="url(#incomeGradient)" strokeWidth={2} />
             <Area type="monotone" dataKey="spending" stroke="#7c6ef0" fill="url(#spendGradient)" strokeWidth={2} />

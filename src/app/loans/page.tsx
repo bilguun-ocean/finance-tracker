@@ -6,9 +6,9 @@ import { LoanForm } from "@/components/loan-form";
 import { formatCurrency } from "@/lib/format";
 
 export default function LoansPage() {
-  const [loans, setLoans] = useState<any[]>([]);
+  const [loans, setLoans] = useState<{ id: number; personName: string; amount: number; currency: string; direction: "i_owe" | "they_owe"; status: "active" | "paid"; notes: string | null; createdAt: string; updatedAt: string }[]>([]);
   const [showForm, setShowForm] = useState(false);
-  const [editData, setEditData] = useState<any>(null);
+  const [editData, setEditData] = useState<{ id: number; personName: string; amount: number; currency: string; direction: "i_owe" | "they_owe"; status: "active" | "paid"; notes: string | null; createdAt: string; updatedAt: string } | null>(null);
   const [filter, setFilter] = useState<"all" | "active" | "paid">("all");
 
   const loadData = useCallback(async () => { setLoans(await getLoans()); }, []);
@@ -71,7 +71,7 @@ export default function LoansPage() {
         </div>
       )}
 
-      {showForm && <LoanForm editData={editData} onClose={() => { setShowForm(false); setEditData(null); }} onSaved={loadData} />}
+      {showForm && <LoanForm editData={editData ? { ...editData, notes: editData.notes ?? "" } : null} onClose={() => { setShowForm(false); setEditData(null); }} onSaved={loadData} />}
     </div>
   );
 }

@@ -9,8 +9,8 @@ type Transaction = {
   description: string;
   type: string;
   date: string;
-  categoryEmoji?: string;
-  categoryName?: string;
+  categoryEmoji?: string | null;
+  categoryName?: string | null;
 };
 
 export function RecentTransactions({ transactions }: { transactions: Transaction[] }) {

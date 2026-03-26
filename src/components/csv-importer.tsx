@@ -116,7 +116,7 @@ export function CsvImporter({ categories }: Props) {
           <div className="grid grid-cols-2 gap-4 mb-4">
             <div>
               <p className="label mb-1">Default Type</p>
-              <select value={defaultType} onChange={(e) => setDefaultType(e.target.value as any)} className="input">
+              <select value={defaultType} onChange={(e) => setDefaultType(e.target.value as "income" | "expense")} className="input">
                 <option value="expense">Expense</option>
                 <option value="income">Income</option>
               </select>

@@ -26,7 +26,7 @@ export async function createLoan(data: LoanInput) {
 export async function updateLoan(id: number, data: Partial<LoanInput & { status: string }>) {
   const result = db
     .update(schema.loans)
-    .set({ ...data, updatedAt: new Date().toISOString() } as any)
+    .set({ ...data, updatedAt: new Date().toISOString() } as Record<string, unknown>)
     .where(eq(schema.loans.id, id))
     .returning()
     .get();

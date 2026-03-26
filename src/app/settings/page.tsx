@@ -6,7 +6,7 @@ import { getCategories, createCategory, deleteCategory } from "@/lib/actions/cat
 
 export default function SettingsPage() {
   const [defaultCurrency, setDefaultCurrency] = useState("MNT");
-  const [categories, setCategories] = useState<any[]>([]);
+  const [categories, setCategories] = useState<{ id: number; name: string; emoji: string; isDefault: boolean; createdAt: string }[]>([]);
   const [newCatName, setNewCatName] = useState("");
   const [newCatEmoji, setNewCatEmoji] = useState("📦");
   const [saved, setSaved] = useState(false);

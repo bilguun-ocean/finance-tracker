@@ -10,12 +10,14 @@ type Transaction = {
     amount: number;
     originalAmount: number;
     originalCurrency: string;
+    exchangeRate: number;
     description: string;
-    type: string;
+    type: "income" | "expense";
     date: string;
     categoryId: number | null;
+    [key: string]: unknown;
   };
-  category: { id: number; name: string; emoji: string } | null;
+  category: { id: number; name: string; emoji: string; [key: string]: unknown } | null;
 };
 
 type Props = {
@@ -144,7 +146,7 @@ export function TransactionList({ transactions, categories, onEdit, onRefresh }:
                 </td>
                 <td className="p-3 text-right">
                   <button
-                    onClick={() => onEdit(t as any)}
+                    onClick={() => onEdit(t as Transaction["transaction"])}
                     className="text-text-secondary hover:text-text-primary text-xs mr-2"
                   >
                     Edit

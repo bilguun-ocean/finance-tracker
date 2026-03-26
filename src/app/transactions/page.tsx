@@ -7,10 +7,10 @@ import { TransactionForm } from "@/components/transaction-form";
 import { TransactionList } from "@/components/transaction-list";
 
 export default function TransactionsPage() {
-  const [transactions, setTransactions] = useState<any[]>([]);
-  const [categories, setCategories] = useState<any[]>([]);
+  const [transactions, setTransactions] = useState<{ transaction: { id: number; amount: number; originalAmount: number; originalCurrency: string; exchangeRate: number; description: string; type: "income" | "expense"; date: string; categoryId: number | null; createdAt: string; updatedAt: string }; category: { id: number; name: string; emoji: string; isDefault: boolean; createdAt: string } | null }[]>([]);
+  const [categories, setCategories] = useState<{ id: number; name: string; emoji: string }[]>([]);
   const [showForm, setShowForm] = useState(false);
-  const [editData, setEditData] = useState<any>(null);
+  const [editData, setEditData] = useState<{ id: number; amount: number; originalAmount: number; originalCurrency: string; exchangeRate: number; description: string; type: "income" | "expense"; date: string; categoryId: number | null } | null>(null);
   const [filterType, setFilterType] = useState("all");
   const [filterCategory, setFilterCategory] = useState("");
   const [search, setSearch] = useState("");
